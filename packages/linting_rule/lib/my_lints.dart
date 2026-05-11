@@ -5,12 +5,15 @@
 /// package into one plugin.
 library;
 
+import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/diagnostic/diagnostic.dart' show Diagnostic;
 import 'package:analyzer/error/error.dart' show DiagnosticSeverity;
 import 'package:analyzer/error/listener.dart';
 import 'package:custom_lint_builder/custom_lint_builder.dart';
 
 part '__avoid_print_rule.dart';
+part '__use_tot_button.dart';
+part '__use_tot_text_form_field.dart';
 
 /// Entry point discovered by `custom_lint` at analysis time.
 ///
@@ -27,5 +30,6 @@ class _MyLintsPlugin extends PluginBase {
   /// [configs] carries the user's `custom_lint` configuration from
   /// `analysis_options.yaml`, which can be used to enable or tune rules.
   @override
-  List<LintRule> getLintRules(CustomLintConfigs configs) => [_AvoidPrintRule()];
+  List<LintRule> getLintRules(CustomLintConfigs configs) => [_AvoidPrintRule(),    _UseTotButtonRule(),
+    _UseTotTextFormFieldRule(),];
 }
