@@ -15,3 +15,5 @@ analyzer:
 custom_lint:
   rules:
     - custom_avoid_print
+    - use_tot_button
+    - use_tot_text_form_field
